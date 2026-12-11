@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anjali Garg portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE warm, personal, professional: a portfolio a recruiter skims in a minute
+   IDEA an analyst's working diagram: many messy sources flowing into one clean answer
+   PICTURE a live flow chart of the real system they built at work, drawn full width in the hero band
+   COLOUR white ground, one deep personal colour as full-width bands, a soft tint, one warm accent
+   TYPE Fraunces for names and headings, Figtree for text
+   LAYOUT title across the top of a coloured band, flow picture beneath it; then calm sections; phone stacks */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#14110f);
+--ink:light-dark(#1d1a18,#f4efea);
+--soft:light-dark(#5d5650,#bdb3aa);
+--line:light-dark(#e7e1db,#342e2a);
+--deep:#5a1f3d;
+--deep2:#6e2a4c;
+--tint:light-dark(#fbeee6,#241a1d);
+--acc:#f6a63b;
+--card:light-dark(#ffffff,#1d1916)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:22px}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 12px}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#fff;padding:10px max(5vw,16px);border-bottom:1px solid rgba(255,255,255,.12)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
+nav b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.88;padding:6px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--deep);color:#fff;padding-top:clamp(28px,4vw,56px)}
+.hero h1{font-size:clamp(44px,7vw,80px)}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--acc);margin:12px 0 10px}
+.intro{max-width:62ch;font-size:17.5px;color:rgba(255,255,255,.9)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:600 15px Figtree,sans-serif;text-decoration:none;border:1.5px solid rgba(255,255,255,.5);background:transparent;color:#fff;cursor:pointer}
+.btn.main{background:var(--acc);border-color:var(--acc);color:#1d1a18}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.stage{margin-top:34px;background:var(--deep2);border-radius:22px;padding:clamp(18px,3vw,32px)}
+.cap{font-size:14px;color:rgba(255,255,255,.78);margin:0 0 16px}
+.flow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);gap:clamp(40px,7vw,96px);align-items:center}
+.flow svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.srcs{display:grid;gap:10px}
+.pill{position:relative;z-index:1;background:#fff;color:#1d1a18;border-radius:12px;padding:9px 14px;font-weight:600;font-size:15px;box-shadow:0 2px 0 rgba(0,0,0,.18)}
+.node{position:relative;z-index:1;border-radius:18px;padding:20px 22px}
+.node b{display:block;font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.15;margin-bottom:6px}
+.node span{font-size:15px;line-height:1.45;display:block}
+.eng{background:var(--acc);color:#1d1a18}
+.out{background:#fff;color:#1d1a18;border:3px solid var(--acc)}
+.out .big{font-family:Fraunces,Georgia,serif;font-size:clamp(40px,5vw,56px);line-height:1;color:var(--deep);display:block;margin-bottom:6px}
+.flow path{fill:none;stroke:rgba(255,255,255,.55);stroke-width:2.2;stroke-dasharray:7 7;animation:run 1.6s linear infinite}
+@keyframes run{to{stroke-dashoffset:-28}}
+@media (prefers-reduced-motion:reduce){.flow path{animation:none}html{scroll-behavior:auto}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:2px;background:var(--line);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:-1px}
+.fact{background:var(--tint);padding:22px 24px}
+.fact b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(32px,4vw,44px);line-height:1;color:var(--deep);white-space:nowrap}
+:root[data-theme=dark] .fact b{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:var(--acc)}}
+.fact span{display:block;font-size:15px;color:var(--soft);margin-top:8px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:clamp(24px,5vw,64px);align-items:start}
+.about p{font-size:18px}
+.skills{display:grid;align-items:start;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.sk{background:var(--tint);border-radius:16px;padding:20px}
+.sk h3{font-size:18px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14.5px}
+.sk.core{background:var(--deep);color:#fff}
+.sk.core .chip{background:rgba(255,255,255,.14);border-color:transparent;color:#fff;font-weight:600}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.case{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--card);display:flex;flex-direction:column;gap:12px}
+.case .tag{font-size:14px;font-weight:600;color:var(--deep)}
+:root[data-theme=dark] .case .tag{color:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .case .tag{color:var(--acc)}}
+.case dl{margin:0;display:grid;gap:8px}
+.case dt{font-weight:700;font-size:14px;color:var(--soft)}
+.case dd{margin:0}
+.case .res{margin-top:auto;background:var(--tint);border-radius:12px;padding:12px 14px;font-weight:600}
+.case a.repo{font-weight:600;color:var(--deep);overflow-wrap:anywhere}
+:root[data-theme=dark] .case a.repo{color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools i{font-style:normal;font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--soft)}
+.jobs{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;padding:24px 0;border-top:1px solid var(--line)}
+.job:first-child{border-top:0;padding-top:0}
+.when{font-weight:600;color:var(--soft);font-size:15px}
+.job h3 small{display:block;font-family:Figtree,sans-serif;font-size:16px;font-weight:500;color:var(--soft);letter-spacing:0;margin-top:4px}
+.job ul{margin:12px 0 0;padding-left:20px}
+.job li{margin-bottom:6px}
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.edu ul{margin:0;padding-left:20px}
+.edu li{margin-bottom:8px}
+.contact{background:var(--deep);color:#fff}
+.contact h2{color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:center}
+.lines{display:grid;gap:12px}
+.ln{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;background:var(--deep2);border-radius:14px;padding:12px 16px}
+.ln span{font-size:14px;opacity:.8;width:76px}
+.ln a,.ln strong{font-weight:600;overflow-wrap:anywhere;flex:1}
+.copy{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--acc);color:#1d1a18;font:600 14px Figtree,sans-serif;cursor:pointer}
+footer{padding:18px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+@media (max-width:820px){.top,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.btns{justify-content:flex-start}}
+@media (max-width:680px){
+.flow{grid-template-columns:minmax(0,1fr);gap:44px}
+.srcs{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:14px;padding:7px 12px}
+.job{grid-template-columns:minmax(0,1fr);gap:4px}
+nav a.opt{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b id="navname"></b><a href="#about" class="opt">About</a><a href="#work">Work</a><a href="#experience" class="opt">Experience</a><a href="#contact">Contact</a></div></nav>
+<header class="hero band"><div class="wrap">
+<div class="top"><div><h1 id="name"></h1><div class="role" id="role"></div><p class="intro" id="intro"></p></div>
+<div class="btns"><a class="btn main" href="#work">See my work</a><a class="btn" href="#contact">Get in touch</a></div></div>
+<div class="stage"><p class="cap" id="cap"></p>
+<div class="flow" id="flow"><svg id="wires" aria-hidden="true"></svg><div class="srcs" id="srcs"></div><div class="node eng" id="eng"></div><div class="node out" id="out"></div></div></div>
+</div></header>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="facts" id="facts"></div></div></section>
+<section class="band" id="about"><div class="wrap about"><h2>About me</h2><div id="aboutText"></div></div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap"><h2>What I work with</h2><div class="skills" id="skills"></div></div></section>
+<section class="band" id="work"><div class="wrap"><h2 id="workTitle"></h2><div class="cases" id="cases"></div></div></section>
+<section class="band" id="experience" style="padding-top:0"><div class="wrap"><h2>Experience</h2><div class="jobs" id="jobs"></div></div></section>
+<section class="band" style="background:var(--tint)"><div class="wrap edu"><div><h2>Education</h2><ul id="edu"></ul></div><div><h2>Certifications</h2><ul id="certs"></ul></div></div></section>
+<section class="band contact" id="contact"><div class="wrap cgrid"><div><h2 id="ctitle"></h2><p id="ctext" style="font-size:18px;opacity:.92"></p></div><div class="lines" id="lines"></div></div></section>
+<footer id="foot"></footer>
+<script>
+{
+const D={"name": "Anjali Garg", "role": "Business Analyst · Data Analyst", "intro": "I turn slow, manual processes into clean data and clear reports. At Treebo Hospitality Ventures I built Python automations that pulled hotel data from online travel platforms for 750+ properties into one place, so the team could act the same day.", "cap": "How my automation work at Treebo fits together", "srcs": ["MakeMyTrip", "Goibibo", "Booking.com", "Agoda", "Cleartrip"], "eng": ["Python + Playwright automations", "Log in, download reports, read PDFs, check rates and listings"], "out": ["750+", "hotel properties in one clean sheet", "Ready for the OTA team to review, track and act on"], "facts": [["769", "properties updated in a single automated run"], ["750+", "properties covered by my reporting and audit tools"], ["5", "online travel channels tracked in one work tracker"], ["~1 month", "of one person's manual work replaced by one script"]], "about": ["I'm a business analyst who enjoys finding the slow, repetitive part of a process and making it fast and reliable. I hold a PGDM in Business Analytics with Marketing from ISBR Business School, Bengaluru, and a B.Sc in Biotechnology from Panjab University.", "At Treebo, a hotel chain, I worked with the team that manages its listings on online travel agencies (OTAs) such as MakeMyTrip, Booking.com and Agoda. Before that I spent time in marketing, where I learned to measure campaigns and content with data. I'm curious, collaborative and happy to own a recurring report end to end.", "I'm looking for a business or data analyst role in operations, revenue, marketing or analytics, in any industry. I'm based in Bengaluru and open to Delhi, Pune, Hyderabad and Mumbai."], "skills": [["Core analyst toolkit", ["SQL", "Power BI", "Advanced Excel", "Google Sheets", "Python"]], ["Automation", ["Playwright", "Web scraping", "Google Sheets API", "Flask", "Process automation"]], ["Business analysis", ["KPI tracking", "Dashboards", "Reporting", "Data cleaning", "Funnel analysis", "Price benchmarking", "Process improvement"]], ["Also worked with", ["Tableau", "R", "Statistical analysis", "Google Analytics", "Canva"]]], "workTitle": "Selected work", "cases": [{"tag": "Treebo · Automation", "t": "Early check-in settings across 769 hotels", "p": "Turning off early check-in and late check-out on MakeMyTrip meant opening each property's settings by hand.", "b": "A Playwright script that logs in and updates every property in one run.", "tools": ["Python", "Playwright"], "r": "769 properties in a single run, replacing about a month of one person's manual work."}, {"tag": "Treebo · Reporting", "t": "Room-nights reporting pipeline", "p": "Room-night figures sat inside PDFs on MakeMyTrip, property by property.", "b": "A pipeline that logs in, extracts the PDFs, parses them with AI and writes clean rows to Google Sheets.", "tools": ["Python", "Playwright", "AI parsing", "Google Sheets"], "r": "One automated report for 750+ properties instead of manual downloads."}, {"tag": "Treebo · Data collection", "t": "One sheet for all OTA data", "p": "Data for each property was downloaded and copy-pasted channel by channel.", "b": "A scraper that consolidates OTA data for 750+ properties into a single sheet.", "tools": ["Python", "Web scraping", "Google Sheets API"], "r": "Done in a few hours, saving weeks of effort every cycle."}, {"tag": "Treebo · Quality checks", "t": "Property audit engine", "p": "Listing errors on travel sites had to be spotted by hand, one property at a time.", "b": "A web tool that monitors listings for 750+ properties across 4 OTAs and flags problems for the OTA team.", "tools": ["Flask", "React", "Python"], "r": "The OTA team gets a list of listing issues to fix instead of searching for them."}, {"tag": "Treebo · Pricing", "t": "Price-parity checks", "p": "Prices on MakeMyTrip and Goibibo had to match the internal rate sheet.", "b": "Automated checks that compare both sites against the rate sheet for 750+ properties.", "tools": ["Python", "Google Sheets"], "r": "Parity gaps surfaced automatically for the pricing team."}, {"tag": "Treebo · Analytics", "t": "Reviews, dashboards and a team tracker", "p": "The OTA team needed one view of guest reviews, channel performance and open tasks.", "b": "Guest review analytics and OTA performance dashboards, plus a work tracker covering 5 channels.", "tools": ["Power BI", "Google Sheets"], "r": "One shared place to see performance and track the team's work."}], "jobs": [{"when": "May 2026 – Dec 2026", "role": "OTA Business Analyst & Automation Intern", "org": "Treebo Hospitality Ventures, Bengaluru", "pts": ["Built Python and Playwright automations for 750+ hotel properties listed on online travel platforms.", "Automated early check-in and late check-out deactivation across 769 properties in one run.", "Created tools to bulk-download Booking.com reservations city by city and check Cleartrip rate-plan status, exporting clean CSVs for analysis."]}, {"when": "Oct 2025 – Dec 2025", "role": "Influencer Marketing Intern", "org": "Walnut Folks, Bengaluru", "pts": ["Shortlisted influencers for about 20 brands by matching audience fit, budget and KPI targets.", "Coordinated about 10 end-to-end campaigns and kept the influencer database up to date."]}, {"when": "Jan 2023 – Jul 2023", "role": "Digital Marketing & Design Executive", "org": "Healthmark (FMCG)", "pts": ["Ran the brand's social media end to end and tracked engagement and SEO performance in Power BI dashboards."]}, {"when": "Aug 2022 – Dec 2022", "role": "Content Marketing & SEO Specialist", "org": "Grip Foods (FMCG)", "pts": ["Wrote SEO-optimised product descriptions and blogs and measured content performance in Google Analytics."]}], "edu": [["PGDM, Business Analytics with Marketing", "ISBR Business School, Bengaluru · 2024 – 2026 · First Division"], ["B.Sc, Biotechnology", "Panjab University, Chandigarh · 2020 – 2023 · First Division"]], "certs": ["IBM: SQL & Relational Databases", "IBM: Data Analysis with Python", "IBM: Data Science Tools", "Python Programming (verified credential)", "Digital Marketing", "Bloomberg Market Concepts · Bloomberg ESG", "Monzen Consulting: Pricing Strategy"], "ctitle": "Let's talk", "ctext": "I'm open to business analyst and data analyst roles. The quickest way to reach me is email or LinkedIn.", "contact": [["Email", "anjali.garg0484@gmail.com", "", 1], ["Phone", "+91 98559 90484", "", 1], ["LinkedIn", "linkedin.com/in/anjaliigarg", "https://www.linkedin.com/in/anjaliigarg", 0], ["Based in", "Bengaluru · open to relocation", "", 0]], "foot": "Anjali Garg · Business Analyst · Data Analyst"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const set=(id,t)=>{$(id).textContent=t};
+set('navname',D.name);set('name',D.name);set('role',D.role);set('intro',D.intro);set('cap',D.cap);
+set('workTitle',D.workTitle);set('ctitle',D.ctitle);set('ctext',D.ctext);set('foot',D.foot);
+$('srcs').innerHTML=D.srcs.map(s=>`<div class="pill">${esc(s)}</div>`).join('');
+$('eng').innerHTML=`<b>${esc(D.eng[0])}</b><span>${esc(D.eng[1])}</span>`;
+$('out').innerHTML=`<span class="big">${esc(D.out[0])}</span><b>${esc(D.out[1])}</b><span>${esc(D.out[2])}</span>`;
+$('facts').innerHTML=D.facts.map(f=>`<div class="fact"><b>${esc(f[0])}</b><span>${esc(f[1])}</span></div>`).join('');
+$('aboutText').innerHTML=D.about.map(p=>`<p>${esc(p)}</p>`).join('');
+$('skills').innerHTML=D.skills.map((g,i)=>`<div class="sk${i?'':' core'}"><h3>${esc(g[0])}</h3><div class="chips">${g[1].map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div></div>`).join('');
+$('cases').innerHTML=D.cases.map(c=>`<article class="case"><div class="tag">${esc(c.tag)}</div><h3>${esc(c.t)}</h3><dl><dt>The problem</dt><dd>${esc(c.p)}</dd><dt>What I built</dt><dd>${esc(c.b)}</dd></dl><div class="tools">${c.tools.map(t=>`<i>${esc(t)}</i>`).join('')}</div>${c.link?`<a class="repo" href="${esc(c.link[1])}" target="_blank" rel="noopener">${esc(c.link[0])}</a>`:''}<div class="res">${esc(c.r)}</div></article>`).join('');
+$('jobs').innerHTML=D.jobs.map(j=>`<div class="job"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.role)}<small>${esc(j.org)}</small></h3>${j.pts.length?`<ul>${j.pts.map(p=>`<li>${esc(p)}</li>`).join('')}</ul>`:''}</div></div>`).join('');
+$('edu').innerHTML=D.edu.map(e=>`<li><strong>${esc(e[0])}</strong><br>${esc(e[1])}</li>`).join('');
+$('certs').innerHTML=D.certs.map(c=>`<li>${esc(c)}</li>`).join('');
+$('lines').innerHTML=D.contact.map((c,i)=>`<div class="ln"><span>${esc(c[0])}</span>${c[2]?`<a href="${esc(c[2])}" target="_blank" rel="noopener">${esc(c[1])}</a>`:`<strong>${esc(c[1])}</strong>`}${c[3]?`<button class="copy" data-i="${i}" type="button">Copy</button>`:''}</div>`).join('');
+$('lines').addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const v=D.contact[b.dataset.i][1];try{await navigator.clipboard.writeText(v);b.textContent='Copied'}catch(err){b.textContent='Select and copy'}setTimeout(()=>{b.textContent='Copy'},1800)});
+const flow=$('flow'),svg=$('wires');
+const draw=()=>{const F=flow.getBoundingClientRect();const vert=getComputedStyle(flow).gridTemplateColumns.split(' ').length<2;
+const r=el=>{const b=el.getBoundingClientRect();return{l:b.left-F.left,r:b.right-F.left,t:b.top-F.top,b:b.bottom-F.top,cx:(b.left+b.right)/2-F.left,cy:(b.top+b.bottom)/2-F.top}};
+const E=r($('eng')),O=r($('out'));let d=[];
+const c=(x1,y1,x2,y2,v)=>v?`M${x1},${y1} C${x1},${(y1+y2)/2} ${x2},${(y1+y2)/2} ${x2},${y2}`:`M${x1},${y1} C${(x1+x2)/2},${y1} ${(x1+x2)/2},${y2} ${x2},${y2}`;
+[...$('srcs').children].forEach(p=>{const P=r(p);d.push(vert?c(P.cx,P.b,E.cx,E.t,1):c(P.r,P.cy,E.l,E.cy,0))});
+d.push(vert?c(E.cx,E.b,O.cx,O.t,1):c(E.r,E.cy,O.l,O.cy,0));
+svg.innerHTML=d.map(p=>`<path d="${p}"/>`).join('')};
+const ro=new ResizeObserver(draw);ro.observe(flow);
+if(document.fonts)document.fonts.ready.then(draw);
+}
+</script>
+</body>
+</html>
